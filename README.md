@@ -87,14 +87,10 @@ python -m unittest discover -s tests -v
 
 ![Phần 1: kịch bản mẫu của đề](screenshots/01-kich-ban-mau.png)
 
-**Phần 2: sự kiện ngẫu nhiên và CONFLICT**
+**Phần 2: sự kiện ngẫu nhiên và CONFLICT, phần 3 và dòng tổng kết**
 
-![Phần 2: sự kiện ngẫu nhiên và CONFLICT](screenshots/02-ngau-nhien.png)
-
-**Phần 3 và dòng tổng kết**
-
-![Phần 3 và dòng tổng kết](screenshots/03-tong-ket.png)
+![Phần 2: sự kiện ngẫu nhiên và CONFLICT, phần 3 và dòng tổng kết](screenshots/02-ngau-nhien-tong-ket.png)
 
 **Kết quả unittest**
 
-![Kết quả unittest](screenshots/04-unittest.png)
+![Kết quả unittest](screenshots/03-unittest.png)
