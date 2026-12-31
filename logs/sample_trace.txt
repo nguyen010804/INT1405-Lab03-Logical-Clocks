@@ -1,0 +1,56 @@
+=== PHẦN 1: kịch bản mẫu trong đề ===
+[P0] LOCAL EVENT    | Lamport:  1 | Vector: [1, 0, 0]
+[P0] SEND MSG to P1 | Lamport:  2 | Vector: [2, 0, 0]
+[P1] RECV MSG fr P0 | Lamport:  3 | Vector: [2, 1, 0]
+[P2] LOCAL EVENT    | Lamport:  1 | Vector: [0, 0, 1]
+[P1] SEND MSG to P2 | Lamport:  4 | Vector: [2, 2, 0]
+[P2] CONFLICT DETECTED with P1! Vector [0, 0, 1] || [2, 2, 0]
+[P2] RECV MSG fr P1 | Lamport:  5 | Vector: [2, 2, 2]
+[CHECK] 6 sự kiện, 15 cặp: 11 có thứ tự nhân quả, 4 đồng thời
+[CHECK] Conflict phát hiện khi nhận thông điệp: 1
+[CHECK] Vector clock phân loại sai: 0 cặp
+[CHECK] Lamport vi phạm a -> b thì L(a) < L(b): 0 cặp
+[CHECK] Lamport khác nhau dù hai sự kiện đồng thời: 3 cặp (vì vậy L(a) < L(b) không chứng minh được a -> b)
+[CHECK] KẾT QUẢ: PASS
+
+=== PHẦN 2: sự kiện ngẫu nhiên (mỗi tiến trình 6, seed 1405) ===
+[P0] LOCAL EVENT    | Lamport:  1 | Vector: [1, 0, 0]
+[P1] SEND MSG to P2 | Lamport:  1 | Vector: [0, 1, 0]
+[P2] SEND MSG to P1 | Lamport:  1 | Vector: [0, 0, 1]
+[P0] SEND MSG to P1 | Lamport:  2 | Vector: [2, 0, 0]
+[P1] LOCAL EVENT    | Lamport:  2 | Vector: [0, 2, 0]
+[P0] LOCAL EVENT    | Lamport:  3 | Vector: [3, 0, 0]
+[P2] CONFLICT DETECTED with P1! Vector [0, 0, 1] || [0, 1, 0]
+[P2] RECV MSG fr P1 | Lamport:  2 | Vector: [0, 1, 2]
+[P0] LOCAL EVENT    | Lamport:  4 | Vector: [4, 0, 0]
+[P1] SEND MSG to P0 | Lamport:  3 | Vector: [0, 3, 0]
+[P1] LOCAL EVENT    | Lamport:  4 | Vector: [0, 4, 0]
+[P1] CONFLICT DETECTED with P2! Vector [0, 4, 0] || [0, 0, 1]
+[P1] RECV MSG fr P2 | Lamport:  5 | Vector: [0, 5, 1]
+[P2] LOCAL EVENT    | Lamport:  3 | Vector: [0, 1, 3]
+[P0] SEND MSG to P1 | Lamport:  5 | Vector: [5, 0, 0]
+[P1] LOCAL EVENT    | Lamport:  6 | Vector: [0, 6, 1]
+[P1] CONFLICT DETECTED with P0! Vector [0, 6, 1] || [2, 0, 0]
+[P1] RECV MSG fr P0 | Lamport:  7 | Vector: [2, 7, 1]
+[P1] CONFLICT DETECTED with P0! Vector [2, 7, 1] || [5, 0, 0]
+[P1] RECV MSG fr P0 | Lamport:  8 | Vector: [5, 8, 1]
+[P2] LOCAL EVENT    | Lamport:  4 | Vector: [0, 1, 4]
+[P0] SEND MSG to P1 | Lamport:  6 | Vector: [6, 0, 0]
+[P1] CONFLICT DETECTED with P0! Vector [5, 8, 1] || [6, 0, 0]
+[P1] RECV MSG fr P0 | Lamport:  9 | Vector: [6, 9, 1]
+[P2] SEND MSG to P1 | Lamport:  5 | Vector: [0, 1, 5]
+[P1] CONFLICT DETECTED with P2! Vector [6, 9, 1] || [0, 1, 5]
+[P1] RECV MSG fr P2 | Lamport: 10 | Vector: [6, 10, 5]
+[P0] CONFLICT DETECTED with P1! Vector [6, 0, 0] || [0, 3, 0]
+[P0] RECV MSG fr P1 | Lamport:  7 | Vector: [7, 3, 0]
+[CHECK] 22 sự kiện, 231 cặp: 112 có thứ tự nhân quả, 119 đồng thời
+[CHECK] Conflict phát hiện khi nhận thông điệp: 7
+[CHECK] Vector clock phân loại sai: 0 cặp
+[CHECK] Lamport vi phạm a -> b thì L(a) < L(b): 0 cặp
+[CHECK] Lamport khác nhau dù hai sự kiện đồng thời: 102 cặp (vì vậy L(a) < L(b) không chứng minh được a -> b)
+[CHECK] KẾT QUẢ: PASS
+
+=== PHẦN 3: chạy lặp để tìm lỗi (30 lượt, mỗi tiến trình 40 sự kiện) ===
+[CHECK] Đã đối chiếu 243330 cặp sự kiện trong 0.7s, số lỗi: 0
+
+=== TỔNG KẾT: 3/3 phần đạt ===

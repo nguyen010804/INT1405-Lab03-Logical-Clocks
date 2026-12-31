@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+venv/
+.venv/
+.idea/
+.vscode/
+wal/
+storage/
+node_modules/
+logs/*
+!logs/sample_trace.txt
